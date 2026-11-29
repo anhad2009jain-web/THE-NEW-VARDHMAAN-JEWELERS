@@ -564,7 +564,7 @@ content:
         label: Category Name
         type: string
         required: true
-        readonly: true
+        readonly: false
   # --------------------------------------------------------------------------
   # 6. GALLERY MANAGEMENT
   # --------------------------------------------------------------------------
