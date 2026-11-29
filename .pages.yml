@@ -560,7 +560,6 @@ content:
       fields: [name]
       primary: name
     fields:
-     fields:
       - name: name
         label: Category Name
         type: string
