@@ -1,7 +1,7 @@
 ---
 name: gold chain
 group: gold
-coverImage: /uploads/chain-1.webp
+coverImage: /uploads/MIXED.jpeg
 order: 12
 enabled: true
 ---
