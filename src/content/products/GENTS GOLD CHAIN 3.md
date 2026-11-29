@@ -1,5 +1,5 @@
 ---
-name: GOLD PENDANT SET 3
+name: GENTS GOLD CHAIN 3
 photos:
   - /uploads/GENTS GOLD CHAIN 3.jpeg
 category: src/content/categories/gold chain.md
