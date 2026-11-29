@@ -560,11 +560,42 @@ content:
       fields: [name]
       primary: name
     fields:
+     fields:
       - name: name
         label: Category Name
         type: string
         required: true
-        readonly: false
+
+      - name: group
+        label: Jewellery Group
+        type: select
+        required: true
+        options:
+          values:
+            - { name: gold, label: Gold }
+            - { name: wedding, label: Wedding }
+            - { name: everyday, label: Everyday }
+            - { name: diamond, label: Diamond }
+            - { name: silver, label: Silver }
+
+      - name: description
+        label: Category Description
+        type: text
+
+      - name: coverImage
+        label: Category Image
+        type: image
+        required: true
+        options:
+          path: categories
+
+      - name: order
+        label: Display Order
+        type: number
+
+      - name: enabled
+        label: Show on Website
+        type: boolean
   # --------------------------------------------------------------------------
   # 6. GALLERY MANAGEMENT
   # --------------------------------------------------------------------------
