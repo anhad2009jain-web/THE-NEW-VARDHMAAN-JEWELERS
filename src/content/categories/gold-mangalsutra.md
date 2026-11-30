@@ -1,8 +1,8 @@
 ---
-name: "Gold Mangalsutra"
-group: "gold"
-description: "Mangalsutras in hallmarked gold with black bead strands."
-coverImage: "/uploads/categories/gold-mangalsutra.svg"
+name: Gold Mangalsutra
+group: gold
+description: ""
+coverImage: /uploads/GOLD MANGAL SUTRA 4-1.jpeg
 order: 50
 enabled: true
 ---
