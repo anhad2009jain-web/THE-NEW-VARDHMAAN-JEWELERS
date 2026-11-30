@@ -1,28 +1,16 @@
-
-# Pages CMS configuration refresh
-# ============================================================================
-# Pages CMS configuration — Vardhman Jewellers, Jammu
-# Docs: https://pagescms.org/docs/configuration/
-#
-# Everything the website displays is edited here. Nothing is hardcoded in the
-# frontend: business details, products, gallery, testimonials,
-# homepage banners and About Us content all live in these files.
-# After saving in Pages CMS, GitHub Actions rebuilds and deploys the site.
-# ============================================================================
+# Pages CMS configuration for The New Vardhman Jewellers, Jammu.
+# This file defines the CMS editor only; it does not alter the website build.
 
 media:
   input: public/uploads
   output: /uploads
 
 content:
-  # --------------------------------------------------------------------------
   # 1. BUSINESS INFORMATION
-  # --------------------------------------------------------------------------
   - name: business
     label: Business Information
     type: file
     path: src/data/site.json
-    description: Business identity, contact details, hours, About Us, branding and footer content.
     fields:
       - name: businessName
         label: Business Name
@@ -45,7 +33,6 @@ content:
         description: Small browser-tab icon (square image works best).
         options:
           path: brand
-
       - name: contact
         label: Phone, WhatsApp & Email
         type: object
@@ -66,78 +53,43 @@ content:
           - name: email
             label: Email Address
             type: string
-
       - name: address
         label: Shop Address
         type: object
         fields:
-          - name: line1
-            label: Address Line 1
-            type: string
-          - name: line2
-            label: Address Line 2
-            type: string
-          - name: city
-            label: City
-            type: string
-          - name: state
-            label: State
-            type: string
-          - name: pincode
-            label: PIN Code
-            type: string
-          - name: country
-            label: Country
-            type: string
-
+          - { name: line1, label: Address Line 1, type: string }
+          - { name: line2, label: Address Line 2, type: string }
+          - { name: city, label: City, type: string }
+          - { name: state, label: State, type: string }
+          - { name: pincode, label: PIN Code, type: string }
+          - { name: country, label: Country, type: string }
       - name: googleMapsUrl
         label: Google Maps Location URL
         type: string
         description: Paste the share link from Google Maps. Used by "Get Directions" buttons.
-
       - name: social
         label: Social Media
         type: object
         fields:
-          - name: instagramUrl
-            label: Instagram Profile URL
-            type: string
+          - { name: instagramUrl, label: Instagram Profile URL, type: string }
           - name: instagramUsername
             label: Instagram Username
             type: string
             description: Shown as text, e.g. @vardhmanjewellers
-          - name: facebookUrl
-            label: Facebook URL
-            type: string
-
+          - { name: facebookUrl, label: Facebook URL, type: string }
       - name: hours
         label: Opening Hours & Holidays
         type: object
         fields:
-          - name: openingTime
-            label: Opening Time
-            type: string
-            description: e.g. 10:30 AM
-          - name: closingTime
-            label: Closing Time
-            type: string
-            description: e.g. 8:30 PM
-          - name: weeklyHolidays
-            label: Weekly Holidays
-            type: string
-            description: e.g. "Closed on Mondays" or "Open all seven days"
-          - name: specialNote
-            label: Special Note
-            type: string
-            description: Optional note shown with the timings (festival hours etc.)
-
+          - { name: openingTime, label: Opening Time, type: string, description: "e.g. 10:30 AM" }
+          - { name: closingTime, label: Closing Time, type: string, description: "e.g. 8:30 PM" }
+          - { name: weeklyHolidays, label: Weekly Holidays, type: string, description: "e.g. Closed on Mondays or Open all seven days" }
+          - { name: specialNote, label: Special Note, type: string, description: Optional note shown with the timings (festival hours etc.) }
       - name: about
         label: About Us
         type: object
         fields:
-          - name: heading
-            label: About Us Heading
-            type: string
+          - { name: heading, label: About Us Heading, type: string }
           - name: shortIntro
             label: Short Introduction
             type: string
@@ -163,7 +115,6 @@ content:
             options:
               multiple: true
               path: about
-
       - name: groupLabels
         label: Jewellery Section Names
         type: object
@@ -204,22 +155,16 @@ content:
               - { name: label, label: Menu Name, type: string }
               - { name: heading, label: Page Heading, type: string }
               - { name: description, label: Page Description, type: text }
-
       - name: footer
         label: Footer Information
         type: object
         fields:
-          - name: aboutBlurb
-            label: Footer About Text
-            type: text
-          - name: copyrightLine
-            label: Copyright Line
-            type: string
+          - { name: aboutBlurb, label: Footer About Text, type: text }
+          - { name: copyrightLine, label: Copyright Line, type: string }
           - name: showOwnerLogin
             label: Show "Owner Login" Link
             type: boolean
             description: Displays a discreet Owner Login link (to Pages CMS) in the footer.
-
       - name: demoMode
         label: Demo Mode
         type: boolean
@@ -228,14 +173,11 @@ content:
         label: Demo Notice Text
         type: string
 
-  # --------------------------------------------------------------------------
-  # 2. HOMEPAGE CONTENT (banners, promo text, sections)
-  # --------------------------------------------------------------------------
+  # 2. HOMEPAGE CONTENT
   - name: homepage
     label: Homepage Content
     type: file
     path: src/data/homepage.json
-    description: Hero banners, promotional text, headings and homepage section visibility.
     fields:
       - name: hero
         label: Homepage Banner (Hero)
@@ -247,29 +189,17 @@ content:
             required: true
             description: Wide campaign photographs. First image is the main banner.
             options:
-              multiple:
-                max: 5
+              multiple: { max: 5 }
               path: banners
-          - name: headline
-            label: Banner Headline
-            type: string
-          - name: subheading
-            label: Banner Subheading
-            type: text
-          - name: primaryButtonLabel
-            label: Primary Button Label
-            type: string
+          - { name: headline, label: Banner Headline, type: string }
+          - { name: subheading, label: Banner Subheading, type: text }
+          - { name: primaryButtonLabel, label: Primary Button Label, type: string }
           - name: primaryButtonLink
             label: Primary Button Link
             type: string
             description: Internal link, e.g. /collections
-          - name: secondaryButtonLabel
-            label: Secondary Button Label
-            type: string
-          - name: secondaryButtonLink
-            label: Secondary Button Link
-            type: string
-
+          - { name: secondaryButtonLabel, label: Secondary Button Label, type: string }
+          - { name: secondaryButtonLink, label: Secondary Button Link, type: string }
       - name: promoText
         label: Homepage Promotional Text
         type: string
@@ -278,9 +208,7 @@ content:
         label: Homepage Video Advertisement
         type: object
         fields:
-          - name: enabled
-            label: Show Video Advertisement
-            type: boolean
+          - { name: enabled, label: Show Video Advertisement, type: boolean }
           - name: file
             label: Advertisement Video URL
             type: string
@@ -303,23 +231,14 @@ content:
           - { name: showReviews, label: Customer Reviews, type: boolean }
           - { name: showVisitStore, label: Visit Our Store, type: boolean }
           - { name: showGallery, label: Gallery Albums, type: boolean }
-
       - name: featuredProductIds
         label: Featured Products on Homepage
         type: string
         list: true
         description: Product IDs (e.g. VJ-GB-001) to feature on the homepage, in this order.
-
-      - name: newArrivalsHeading
-        label: New Arrivals Heading
-        type: string
-      - name: bestsellersHeading
-        label: Bestselling Designs Heading
-        type: string
-      - name: reviewsHeading
-        label: Reviews Section Heading
-        type: string
-
+      - { name: newArrivalsHeading, label: New Arrivals Heading, type: string }
+      - { name: bestsellersHeading, label: Bestselling Designs Heading, type: string }
+      - { name: reviewsHeading, label: Reviews Section Heading, type: string }
       - name: craftsmanship
         label: Our Craftsmanship Section
         type: object
@@ -331,7 +250,6 @@ content:
             type: image
             options:
               path: banners
-
       - name: whyUs
         label: Why Vardhman Jewellers Section
         type: object
@@ -349,19 +267,17 @@ content:
             fields:
               - { name: title, label: Title, type: string }
               - { name: text, label: Text, type: text }
-
       - name: visitStore
         label: Visit Our Store Section
         type: object
         fields:
           - { name: heading, label: Heading, type: string }
           - { name: text, label: Text, type: text }
-
       - name: seo
         label: Homepage SEO
         type: object
         fields:
-          - { name: title, label: Homepage Title (SEO), type: string }
+          - { name: title, label: "Homepage Title (SEO)", type: string }
           - { name: description, label: Homepage Meta Description, type: text }
           - name: ogImage
             label: Social Share Image
@@ -369,10 +285,7 @@ content:
             options:
               path: banners
 
-  
-  # --------------------------------------------------------------------------
-  # 4. JEWELLERY PRODUCTS
-  # --------------------------------------------------------------------------
+  # 3. JEWELLERY PRODUCTS
   - name: products
     label: Jewellery Products
     type: collection
@@ -383,31 +296,30 @@ content:
     view:
       fields: [name, photos, category, occasion]
       primary: name
-      sort: updatedAt
-      order: desc
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
       - name: name
         label: Product Name
         type: string
         required: true
-
       - name: photos
         label: Product Image
         type: image
         required: true
         options:
-          multiple:
-            max: 8
+          multiple: { max: 8 }
           unique: true
           path: products
-
       - name: category
         label: Category
         type: reference
         required: true
         options:
           collection: categories
-          search: "name"
+          search: name
           value: "{path}"
           label: "{fields.name}"
       - name: occasion
@@ -416,23 +328,19 @@ content:
         required: true
         options:
           values:
-            - { name: everyday, label: Everyday }
-            - { name: wedding, label: Wedding }
-            - { name: traditional, label: Traditional }
-            - { name: festive, label: Festive }
-
+            - { value: everyday, label: Everyday }
+            - { value: wedding, label: Wedding }
+            - { value: traditional, label: Traditional }
+            - { value: festive, label: Festive }
       - name: material
         label: Material (Optional)
         type: string
         description: Enter material and purity, e.g. 14 Karat Gold. Leave empty if not applicable.
-
       - name: body
         label: Description
         type: rich-text
 
-        # --------------------------------------------------------------------------
-  # GOLD JEWELLERY PRODUCTS
-  # --------------------------------------------------------------------------
+  # 4. GOLD JEWELLERY PRODUCTS
   - name: goldProducts
     label: Gold Jewellery
     type: collection
@@ -442,55 +350,51 @@ content:
       field: create
     view:
       primary: name
-      sort: updatedAt
-      order: desc
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
       - name: name
         label: Product Name
         type: string
         required: true
-
       - name: photos
         label: Product Image
         type: image
         required: true
         options:
-          multiple:
-            max: 8
+          multiple: { max: 8 }
           unique: true
           path: products
-
       - name: category
         label: Category
         type: reference
         required: true
         options:
           collection: categories
-          search: "name"
+          search: name
           value: "{path}"
           label: "{fields.name}"
-
       - name: occasion
         label: Occasion
         type: select
         required: true
         options:
           values:
-            - { name: everyday, label: Everyday }
-            - { name: wedding, label: Wedding }
-            - { name: traditional, label: Traditional }
-            - { name: festive, label: Festive }
+            - { value: everyday, label: Everyday }
+            - { value: wedding, label: Wedding }
+            - { value: traditional, label: Traditional }
+            - { value: festive, label: Festive }
       - name: material
         label: Material (Optional)
         type: string
         description: Enter material and purity, e.g. 14 Karat Gold. Leave empty if not applicable.
       - name: body
         label: Description
-        type: rich-text 
+        type: rich-text
 
-  # ------# --------------------------------------------------------------------------
-  # DIAMOND JEWELLERY PRODUCTS
-  # --------------------------------------------------------------------------
+  # 5. DIAMOND JEWELLERY PRODUCTS
   - name: diamondProducts
     label: Diamond Jewellery
     type: collection
@@ -500,54 +404,51 @@ content:
       field: create
     view:
       primary: name
-      sort: updatedAt
-      order: desc
+      sort: [name]
+      default:
+        sort: name
+        order: asc
     fields:
       - name: name
         label: Product Name
         type: string
         required: true
-
       - name: photos
         label: Product Image
         type: image
         required: true
         options:
-          multiple:
-            max: 8
+          multiple: { max: 8 }
           unique: true
           path: products
-
       - name: category
         label: Category
         type: reference
         required: true
         options:
           collection: categories
-          search: "name"
+          search: name
           value: "{path}"
           label: "{fields.name}"
-
       - name: occasion
         label: Occasion
         type: select
         required: true
         options:
           values:
-            - { name: everyday, label: Everyday }
-            - { name: wedding, label: Wedding }
-            - { name: traditional, label: Traditional }
-            - { name: festive, label: Festive }
+            - { value: everyday, label: Everyday }
+            - { value: wedding, label: Wedding }
+            - { value: traditional, label: Traditional }
+            - { value: festive, label: Festive }
       - name: material
         label: Material (Optional)
         type: string
-        description: Enter material and purity, e.g. 14 Karat Gold. Leave empty if not applicable.  
+        description: Enter material and purity, e.g. 14 Karat Gold. Leave empty if not applicable.
       - name: body
         label: Description
         type: rich-text
-        # --------------------------------------------------------------------------
+
   # 6. JEWELLERY CATEGORIES (REFERENCE SOURCE)
-  # --------------------------------------------------------------------------
   - name: categories
     label: Jewellery Categories
     type: collection
@@ -564,40 +465,34 @@ content:
         label: Category Name
         type: string
         required: true
-
       - name: group
         label: Jewellery Group
         type: select
         required: true
         options:
           values:
-            - { name: gold, label: Gold }
-            - { name: wedding, label: Wedding }
-            - { name: everyday, label: Everyday }
-            - { name: diamond, label: Diamond }
-            - { name: silver, label: Silver }
-
+            - { value: gold, label: Gold }
+            - { value: wedding, label: Wedding }
+            - { value: everyday, label: Everyday }
+            - { value: diamond, label: Diamond }
+            - { value: silver, label: Silver }
       - name: description
         label: Category Description
         type: text
-
       - name: coverImage
         label: Category Image
         type: image
         required: true
         options:
           path: categories
-
       - name: order
         label: Display Order
         type: number
-
       - name: enabled
         label: Show on Website
         type: boolean
-  # --------------------------------------------------------------------------
-  # 6. GALLERY MANAGEMENT
-  # --------------------------------------------------------------------------
+
+  # 7. GALLERY MANAGEMENT
   - name: albums
     label: Gallery Management
     type: collection
@@ -607,8 +502,10 @@ content:
       field: create
     view:
       primary: name
-      sort: order
-      order: asc
+      sort: [order]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: name
         label: Album Name
@@ -652,9 +549,7 @@ content:
         label: Feature on Homepage
         type: boolean
 
-  # --------------------------------------------------------------------------
-  # 7. CUSTOMER TESTIMONIALS
-  # --------------------------------------------------------------------------
+  # 8. CUSTOMER TESTIMONIALS
   - name: testimonials
     label: Customer Testimonials
     type: collection
@@ -664,8 +559,10 @@ content:
       field: create
     view:
       primary: customerName
-      sort: order
-      order: asc
+      sort: [order]
+      default:
+        sort: order
+        order: asc
     fields:
       - name: customerName
         label: Customer Name
@@ -688,9 +585,7 @@ content:
         label: Published
         type: boolean
 
-  # --------------------------------------------------------------------------
-  # 8. CUSTOMER REVIEWS
-  # --------------------------------------------------------------------------
+  # 9. CUSTOMER REVIEWS
   - name: reviews
     label: Customer Reviews
     type: collection
@@ -700,8 +595,10 @@ content:
       field: create
     view:
       primary: title
-      sort: date
-      order: desc
+      sort: [date]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: customerName
         label: Customer Name
@@ -739,5 +636,8 @@ content:
         description: Turn OFF to hide this review without deleting it.
 
 settings:
+  content:
+    merge: true
   commit:
-    message: "Content update via Pages CMS"
+    templates:
+      update: "Content update via Pages CMS"
