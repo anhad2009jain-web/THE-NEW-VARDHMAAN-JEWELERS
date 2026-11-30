@@ -454,9 +454,9 @@ content:
     type: collection
     path: src/content/categories
     operations:
-      create: false
-      rename: false
-      delete: false
+      create: true
+      rename: true
+      delete: true
     view:
       fields: [name]
       primary: name
