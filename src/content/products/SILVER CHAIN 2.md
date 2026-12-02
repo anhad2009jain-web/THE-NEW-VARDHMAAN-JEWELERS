@@ -6,4 +6,4 @@ category: src/content/categories/silver kadas.md
 occasion: everyday
 material: SILVER
 ---
-NET WEIGHT-28.04
+NET WEIGHT-31.100
