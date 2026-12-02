@@ -1,7 +1,7 @@
 ---
 name: DIAMOND EARINGS
 photos:
-  - /uploads/WhatsApp Image 2026-12-01 at 2.15.32 AM.jpeg
+  - /uploads/WhatsApp Image 2026-12-01 at 3.25.33 AM.jpeg
 category: src/content/categories/2026-12-01-diamond-earings.md
 occasion: everyday
 material: 14K
