@@ -1,8 +1,8 @@
 ---
-name: "Gold Bangles"
-group: "gold"
-description: "Bangles and kadas in traditional and contemporary designs."
-coverImage: "/uploads/categories/gold-bangles.svg"
+name: Gold Bangles
+group: wedding
+description: Bangles and kadas in traditional and contemporary designs.
+coverImage: /uploads/GOLD BANGLES 2-2.jpeg
 order: 40
 enabled: true
 ---
