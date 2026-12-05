@@ -2,7 +2,7 @@
 name: LADIES GOLD BANGLES 1(SET OF 4)
 photos:
   - /uploads/CC.jpeg
-category: src/content/categories/2026-11-30-gold-bracelet.md
+category: src/content/categories/2026-12-03-gold-bangles.md
 occasion: everyday
 material: 22K
 ---
